@@ -110,7 +110,11 @@ travixx/
 ├── web/
 │   ├── index.html                           # SEO + Open Graph + loader
 │   └── manifest.json                        # PWA metadata
-├── .github/workflows/deploy.yml             # Otomatik deploy
+├── supabase/                                # Ek tablolar ve örnek veri SQL'leri
+├── tool/populate_wiki.dart                  # Veri doldurma aracı
+├── .github/workflows/
+│   ├── deploy.yml                           # Otomatik deploy
+│   └── keep-supabase-awake.yml              # Supabase projesini uyanık tutar
 └── pubspec.yaml
 ```
 
@@ -228,6 +232,8 @@ CREATE POLICY "public read places" ON places FOR SELECT USING (true);
 CREATE POLICY "public read qr_codes" ON qr_codes FOR SELECT USING (true);
 CREATE POLICY "own favorites" ON favorites FOR ALL USING (auth.uid() = user_id);
 ```
+
+> `supabase/` klasöründe ek tablolar (yorumlar, bildirimler, mekan önerileri, günlük), storage bucket ve örnek veri için SQL dosyaları var. Temel şemadan sonra ihtiyaç duyduklarını aynı şekilde SQL Editor'da çalıştır.
 
 ### 5. Çalıştır
 ```bash
